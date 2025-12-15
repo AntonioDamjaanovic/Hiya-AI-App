@@ -9,72 +9,81 @@ import SwiftUI
 import FoundationModels
 
 struct ContentView: View {
+    private let model = SystemLanguageModel.default
+    @State private var session = LanguageModelSession()
     
-    private var largeLanguageModel = SystemLanguageModel.default
-    private var session = LanguageModelSession()
-    
-    @State private var response: String = ""
-    @State private var isLoading: Bool = false
-    
+    @State private var response = ""
+    @State private var isLoading = false
+    @State private var prompt = ""
+
     var body: some View {
         VStack {
             Spacer()
             
-            switch largeLanguageModel.availability {
+            switch model.availability {
                 case .available:
-                    if response.isEmpty {
-                        if isLoading {
-                            ProgressView()
-                        } else {
-                            Text("Tap the button to get fun response")
-                                .foregroundStyle(.tertiary)
+                    if isLoading {
+                        ProgressView()
+                    } else if !response.isEmpty {
+                        ScrollView {
+                            Text(response)
                                 .multilineTextAlignment(.center)
-                                .font(.title)
+                                .font(.default)
+                                .bold()
                         }
+                        .frame(maxHeight: .infinity)
+                        
                     } else {
-                        Text(response)
-                            .multilineTextAlignment(.center)
-                            .font(.largeTitle)
-                            .bold()
+                        Text("Enter a prompt below.")
+                            .foregroundColor(.secondary)
                     }
-                    
+                
                 case .unavailable(.deviceNotEligible):
                     Text("Your app isn't eligible for Apple Intelligence.")
-                    
                 case .unavailable(.appleIntelligenceNotEnabled):
                     Text("Please enable Apple Intelligence in settings.")
-                    
                 case .unavailable(.modelNotReady):
                     Text("The AI model is not ready.")
-                    
                 case .unavailable(_):
                     Text("The AI feature is unavailable for unknown reason.")
             }
-            
+
             Spacer()
-            
-            Button {
-                Task {
-                    isLoading = true
-                    defer { isLoading = false }
-                    
-                    let prompt = "Say hi in a fun way"
-                    
-                    do {
-                        let replay = try await session.respond(to: prompt)
-                        response = replay.content
-                    } catch {
-                        response = "Failed to get response: \(error.localizedDescription)"
+
+            ZStack {
+                TextField("Enter a prompt", text: $prompt)
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 12)
+                    .padding(.trailing, 40)
+
+                HStack {
+                    Spacer()
+                    Button {
+                        Task {
+                            guard !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+                        
+                            isLoading = true
+                            defer { isLoading = false }
+
+                            do {
+                                let reply = try await session.respond(to: prompt)
+                                response = reply.content
+                            } catch {
+                                response = "Failed: \(error.localizedDescription)"
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "arrow.up.circle.fill")
+                            .font(.system(size: 20))
+                            .foregroundColor(.purple)
+                            .padding(.trailing, 8)
                     }
                 }
-            } label: {
-                Text("Welcome")
-                    .font(.largeTitle)
-                    .padding()
             }
-            .buttonStyle(.borderedProminent)
-            .buttonSizing(.flexible)
-            .glassEffect(.regular.interactive())
+            .background(
+                RoundedRectangle(cornerRadius: 12)
+                    .fill(Color(.secondarySystemBackground))
+            )
         }
         .padding()
         .tint(.purple)
