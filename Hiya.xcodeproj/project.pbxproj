@@ -7,10 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A99779FB2EF0982000F54F79 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = A99779FA2EF0982000F54F79 /* README.md */; };
 		A9B3AAEB2EEF3F7600C71674 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = A9B3AAEA2EEF3F7600C71674 /* .gitignore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A99779FA2EF0982000F54F79 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		A9B3AAD32EEF24AE00C71674 /* Hiya.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hiya.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A9B3AAEA2EEF3F7600C71674 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -50,6 +52,7 @@
 		A9B3AACA2EEF24AE00C71674 = {
 			isa = PBXGroup;
 			children = (
+				A99779FA2EF0982000F54F79 /* README.md */,
 				A9B3AAEA2EEF3F7600C71674 /* .gitignore */,
 				A9B3AAD52EEF24AE00C71674 /* Hiya */,
 				A9B3AAD42EEF24AE00C71674 /* Products */,
@@ -129,6 +132,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A9B3AAEB2EEF3F7600C71674 /* .gitignore in Resources */,
+				A99779FB2EF0982000F54F79 /* README.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
